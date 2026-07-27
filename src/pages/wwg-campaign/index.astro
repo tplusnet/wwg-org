@@ -1,0 +1,10 @@
+---
+import CampaignLayout from '../../layouts/CampaignLayout.astro';
+import { getHomeIndexHtml } from '../../lib/campaign';
+
+const homeHtml = await getHomeIndexHtml();
+---
+
+<CampaignLayout title="World with God — Campaign">
+  <article class="campaign-prose" set:html={homeHtml} />
+</CampaignLayout>

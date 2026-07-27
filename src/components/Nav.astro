@@ -8,6 +8,7 @@ interface Props {
     song: string;
     shop: string;
     donate: string;
+    campaign: string;
   };
   lang: Lang;
 }
@@ -26,6 +27,7 @@ const base = `/${lang}`;
       <a href={`${base}/#mission`}>{t.mission}</a>
       <a href={`${base}/#song`}>{t.song}</a>
       <a href={`${base}/#swag`}>{t.shop}</a>
+      <a href="/wwg-campaign/">{t.campaign}</a>
     </nav>
     <div class="nav-actions">
       <a href={`${base}/#donate`} class="nav-donate-btn">{t.donate}</a>

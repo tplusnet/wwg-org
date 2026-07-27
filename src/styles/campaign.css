@@ -1,0 +1,118 @@
+.campaign-body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  line-height: 1.65;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.campaign-header {
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-paper-2);
+}
+
+.campaign-header__inner {
+  max-width: 52rem;
+  margin: 0 auto;
+  padding: var(--space-4) var(--space-5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.campaign-brand {
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  color: var(--color-ink);
+  text-decoration: none;
+}
+
+.campaign-brand:hover {
+  color: var(--color-accent);
+}
+
+.campaign-main {
+  flex: 1;
+  max-width: 52rem;
+  width: 100%;
+  margin: 0 auto;
+  padding: var(--space-8) var(--space-5) var(--space-12);
+}
+
+.campaign-prose h1,
+.campaign-prose h2,
+.campaign-prose h3,
+.campaign-prose h4 {
+  font-family: var(--font-display);
+  line-height: 1.25;
+  color: var(--color-ink);
+  margin-top: var(--space-8);
+  margin-bottom: var(--space-4);
+}
+
+.campaign-prose h1 {
+  font-size: var(--text-3xl);
+  margin-top: 0;
+}
+
+.campaign-prose h2 {
+  font-size: var(--text-2xl);
+}
+
+.campaign-prose h3 {
+  font-size: var(--text-xl);
+}
+
+.campaign-prose p,
+.campaign-prose li {
+  margin-bottom: var(--space-4);
+  color: var(--color-ink-2);
+}
+
+.campaign-prose a {
+  color: var(--color-accent);
+}
+
+.campaign-prose blockquote {
+  border-left: 3px solid var(--color-accent-2);
+  margin: var(--space-5) 0;
+  padding-left: var(--space-4);
+  color: var(--color-ink-3);
+}
+
+.campaign-prose strong {
+  color: var(--color-ink);
+}
+
+.campaign-index-list {
+  list-style: none;
+  padding: 0;
+  margin: var(--space-6) 0 0;
+  display: grid;
+  gap: var(--space-3);
+}
+
+.campaign-index-list a {
+  display: block;
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-paper-2);
+  color: var(--color-ink);
+  text-decoration: none;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.campaign-index-list a:hover {
+  border-color: var(--color-accent-2);
+  background: var(--color-accent-dim);
+}
+
+.campaign-index-list__heading {
+  font-family: var(--font-display);
+  font-size: var(--text-2xl);
+  margin-top: var(--space-10);
+  margin-bottom: var(--space-4);
+}

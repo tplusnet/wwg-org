@@ -8,6 +8,7 @@ interface Props {
     copyright: string;
     missionLabel: string;
     buyLabel: string;
+    campaign: string;
   };
   lang: Lang;
 }
@@ -27,6 +28,7 @@ const { t, lang } = Astro.props;
       </a>
       <a href={`/${lang}/#book`}>{t.buyLabel}</a>
       <a href={`/${lang}/#donate`}>{lang === 'ko' ? '후원' : lang === 'es' ? 'Donar' : 'Donate'}</a>
+      <a href="/wwg-campaign/">{t.campaign}</a>
     </div>
 
     <div class="footer-bottom">

@@ -1,0 +1,29 @@
+---
+import CampaignLayout from '../../layouts/CampaignLayout.astro';
+import {
+  getCampaignPageBySlug,
+  listCampaignPages,
+  readCampaignMarkdown,
+  renderCampaignMarkdown,
+} from '../../lib/campaign';
+
+export async function getStaticPaths() {
+  const pages = await listCampaignPages();
+  return pages.map((page) => ({
+    params: { slug: page.slug },
+    props: { page },
+  }));
+}
+
+interface Props {
+  page: Awaited<ReturnType<typeof getCampaignPageBySlug>> & {};
+}
+
+const { page } = Astro.props;
+const markdown = await readCampaignMarkdown(page.filename);
+const html = await renderCampaignMarkdown(markdown);
+---
+
+<CampaignLayout title={`${page.title} — World with God Campaign`}>
+  <article class="campaign-prose" set:html={html} />
+</CampaignLayout>

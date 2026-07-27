@@ -1,0 +1,44 @@
+---
+import '../styles/global.css';
+import '../styles/campaign.css';
+import Footer from '../components/Footer.astro';
+import { t } from '../i18n/index';
+
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const { title, description = 'World with God campaign documents.' } = Astro.props;
+const tr = t('en');
+---
+
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Nunito:wght@300;400;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="campaign-body">
+    <header class="campaign-header">
+      <div class="campaign-header__inner">
+        <a class="campaign-brand" href="/en/">World with God</a>
+      </div>
+    </header>
+
+    <main class="campaign-main">
+      <slot />
+    </main>
+
+    <Footer t={tr.footer} lang="en" />
+  </body>
+</html>
