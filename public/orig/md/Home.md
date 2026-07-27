@@ -1,4 +1,4 @@
-# World with God
+# The World with God
 
 ## The Reformation of Religions for Reconstructing/Rebuilding the Mental/Spiritual Infrastructure of the World
 

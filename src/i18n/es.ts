@@ -2,7 +2,7 @@ import type { Translations } from "./en";
 
 export const es: Translations = {
   meta: {
-    title: "Un Mundo con Dios",
+    title: "El Mundo con Dios",
     description:
       "Una visión para la humanidad que trasciende la cultura, la religión y la política — por Hyung Ho Lee.",
   },
@@ -17,7 +17,7 @@ export const es: Translations = {
   hero: {
     eyebrow: "Un Libro · Una Misión · Un Movimiento",
     lines: ["Un Mundo,", "Un Dios,", "Una Humanidad"],
-    body: "Un Mundo con Dios ofrece principios universales para una vida vivida en armonía con lo divino — trascendiendo las fronteras de la cultura, la religión y la política.",
+    body: "El Mundo con Dios ofrece principios universales para una vida vivida en armonía con lo divino — trascendiendo las fronteras de la cultura, la religión y la política.",
     author: "por Hyung Ho Lee",
     ctaBuy: "Comprar el Libro",
     ctaDonate: "Apoyar la Misión",
@@ -58,20 +58,20 @@ export const es: Translations = {
   mission: {
     eyebrow: "La Misión",
     heading: "Principios que Unen a Toda la Humanidad",
-    body: "Un Mundo con Dios articula una visión basada en principios universales — que trasciende las divisiones de la religión, la cultura y la política — para iluminar un camino hacia un mundo donde Dios y la humanidad coexisten en armonía.",
+    body: "El Mundo con Dios articula una visión basada en principios universales — que trasciende las divisiones de la religión, la cultura y la política — para iluminar un camino hacia un mundo donde Dios y la humanidad coexisten en armonía.",
     linkLabel: "Más información en worldwithgod.org",
     linkUrl: "https://www.worldwithgod.org",
   },
   song: {
     eyebrow: "Canción Oficial",
     heading: "El Sonido de la Misión",
-    body: "Escucha la canción oficial que encarna el espíritu de Un Mundo con Dios.",
-    videoTitle: "Un Mundo con Dios — Canción Oficial",
+    body: "Escucha la canción oficial que encarna el espíritu de El Mundo con Dios.",
+    videoTitle: "El Mundo con Dios — Canción Oficial",
   },
   swag: {
     eyebrow: "Difunde el Mensaje",
     heading: "Viste la Misión",
-    body: "Lleva los principios de Un Mundo con Dios a tu vida cotidiana. Cada compra apoya la misión.",
+    body: "Lleva los principios de El Mundo con Dios a tu vida cotidiana. Cada compra apoya la misión.",
     cta: "Comprar Ahora",
     items: [
       { id: "tee", label: "Camiseta Clásica" },
@@ -85,13 +85,13 @@ export const es: Translations = {
   donate: {
     eyebrow: "Apoya la Misión",
     heading: "Ayuda a Compartir Estos Principios Con el Mundo",
-    body: "Tu contribución ayuda a traducir el mensaje, llegar a nuevas comunidades y llevar los principios de Un Mundo con Dios a personas de todo el mundo.",
+    body: "Tu contribución ayuda a traducir el mensaje, llegar a nuevas comunidades y llevar los principios de El Mundo con Dios a personas de todo el mundo.",
     cta: "Donar",
     note: "Procesado de forma segura a través de PayPal",
   },
   footer: {
     tagline: "Un Mundo. Un Dios. Una Humanidad.",
-    copyright: "© 2026 Un Mundo con Dios. Todos los derechos reservados.",
+    copyright: "© 2026 El Mundo con Dios. Todos los derechos reservados.",
     missionLabel: "worldwithgod.org",
     buyLabel: "Comprar el Libro",
     campaign: "WWG Campaign",

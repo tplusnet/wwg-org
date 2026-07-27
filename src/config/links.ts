@@ -27,7 +27,7 @@ export function paypalDonateUrl(amount: number): string {
     business: paypalEmail,
     amount: String(amount),
     currency_code: "USD",
-    item_name: "World with God Mission Support",
+    item_name: "The World with God Mission Support",
   });
   return `https://www.paypal.com/donate?${params.toString()}`;
 }

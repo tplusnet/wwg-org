@@ -69,7 +69,7 @@ export const HOME_LINE_TO_FILE: Record<number, string> = {
   31: 'Invitation as Guide and Advisor.md',
   33: 'Invitation as Explorer and Collaborator.md',
   35: 'Campaign.md',
-  38: 'Registering the book World with God.md',
+  38: 'Registering the book The World with God.md',
   39: 'Scholarly experimental collaboration.md',
 };
 
