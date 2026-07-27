@@ -1,0 +1,169 @@
+---
+import { swagLinks } from '../config/links';
+
+interface Props {
+  t: {
+    eyebrow: string;
+    heading: string;
+    body: string;
+    cta: string;
+    items: readonly { id: string; label: string }[];
+  };
+}
+const { t } = Astro.props;
+---
+
+<section class="swag-section" id="swag">
+  <div class="section-inner">
+    <div class="section-head">
+      <p class="eyebrow">{t.eyebrow}</p>
+      <h2>{t.heading}</h2>
+      <p class="swag-body">{t.body}</p>
+    </div>
+    <ul class="swag-grid" role="list">
+      {t.items.map((item) => (
+        <li class="swag-card">
+          <a
+            href={swagLinks[item.id] ?? 'https://www.threadless.com'}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="swag-link"
+            aria-label={item.label}
+          >
+            <!-- Replace with real swag images: public/images/swag/{item.id}.jpg -->
+            <div class="swag-img-placeholder" aria-hidden="true">
+              <span class="swag-placeholder-label">{item.label}</span>
+            </div>
+            <div class="swag-info">
+              <span class="swag-label">{item.label}</span>
+              <span class="swag-shop">{t.cta} →</span>
+            </div>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .swag-section {
+    padding: var(--space-24) var(--space-6);
+    background: var(--color-paper);
+    border-top: var(--rule-hairline);
+  }
+
+  .section-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .section-head {
+    text-align: center;
+    margin-bottom: var(--space-12);
+  }
+
+  .eyebrow {
+    font-size: var(--text-xs);
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-accent);
+    margin-bottom: var(--space-4);
+  }
+
+  .section-head h2 {
+    font-size: var(--text-4xl);
+    color: var(--color-ink);
+    margin-bottom: var(--space-4);
+  }
+
+  .swag-body {
+    color: var(--color-ink-2);
+    font-size: var(--text-lg);
+    max-width: 55ch;
+    margin: 0 auto;
+  }
+
+  .swag-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-6);
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .swag-card {
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    border: var(--rule-hairline);
+    transition: transform var(--dur-base) var(--ease-out),
+                box-shadow var(--dur-base) var(--ease-out);
+  }
+
+  .swag-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px oklch(0% 0 0 / 0.09);
+  }
+
+  .swag-link {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+  }
+
+  .swag-img-placeholder {
+    aspect-ratio: 1;
+    background: linear-gradient(
+      135deg,
+      var(--color-paper-warm) 0%,
+      var(--color-paper-3) 100%
+    );
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-bottom: var(--rule-hairline);
+  }
+
+  /* When real images are added, hide the placeholder label */
+  .swag-img-placeholder img + .swag-placeholder-label {
+    display: none;
+  }
+
+  .swag-placeholder-label {
+    font-size: var(--text-sm);
+    color: var(--color-ink-3);
+    font-style: normal;
+  }
+
+  .swag-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--space-4) var(--space-5);
+    background: var(--color-paper);
+  }
+
+  .swag-label {
+    font-weight: 600;
+    font-size: var(--text-sm);
+    color: var(--color-ink);
+  }
+
+  .swag-shop {
+    font-size: var(--text-sm);
+    color: var(--color-accent);
+    font-weight: 600;
+  }
+
+  @media (max-width: 768px) {
+    .swag-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 414px) {
+    .swag-section { padding: var(--space-16) var(--space-4); }
+    .swag-grid { gap: var(--space-4); }
+  }
+</style>

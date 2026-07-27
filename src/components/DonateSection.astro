@@ -1,0 +1,152 @@
+---
+import { paypalDonateUrl } from '../config/links';
+
+interface Props {
+  t: {
+    eyebrow: string;
+    heading: string;
+    body: string;
+    cta: string;
+    note: string;
+  };
+}
+const { t } = Astro.props;
+
+const amounts = [10, 25, 50, 100, 200, 500];
+---
+
+<section class="donate-section" id="donate">
+  <div class="donate-inner">
+    <p class="eyebrow">{t.eyebrow}</p>
+    <h2>{t.heading}</h2>
+    <p class="donate-body">{t.body}</p>
+    <ul class="donate-grid" role="list">
+      {amounts.map((amount) => (
+        <li>
+          <a
+            href={paypalDonateUrl(amount)}
+            class="donate-btn"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`${t.cta} $${amount}`}
+          >
+            <span class="donate-amount">${amount}</span>
+            <span class="donate-label">{t.cta}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+    <p class="donate-note">
+      <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+      </svg>
+      {t.note}
+    </p>
+  </div>
+</section>
+
+<style>
+  .donate-section {
+    padding: var(--space-24) var(--space-6);
+    background: var(--color-ink);
+    border-top: var(--rule-hairline);
+  }
+
+  .donate-inner {
+    max-width: 800px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .eyebrow {
+    font-size: var(--text-xs);
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-accent-2);
+    margin-bottom: var(--space-5);
+  }
+
+  .donate-inner h2 {
+    font-size: var(--text-4xl);
+    color: var(--color-ink-inverse);
+    margin-bottom: var(--space-6);
+    overflow-wrap: anywhere;
+    min-width: 0;
+  }
+
+  .donate-body {
+    font-size: var(--text-lg);
+    color: var(--color-ink-inverse-2);
+    line-height: 1.7;
+    margin-bottom: var(--space-12);
+    max-width: 56ch;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .donate-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-4);
+    list-style: none;
+    padding: 0;
+    margin: 0 0 var(--space-8);
+  }
+
+  .donate-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-1);
+    padding: var(--space-6) var(--space-4);
+    border: 2px solid var(--color-border-inverse);
+    border-radius: var(--radius-lg);
+    color: var(--color-ink-inverse);
+    transition: background var(--dur-base) var(--ease-out),
+                border-color var(--dur-base) var(--ease-out),
+                transform var(--dur-fast) var(--ease-out);
+  }
+
+  .donate-btn:hover {
+    background: var(--color-accent);
+    border-color: var(--color-accent);
+  }
+
+  .donate-btn:active  { transform: translateY(1px); }
+  .donate-btn:focus-visible { outline-color: var(--color-accent); }
+
+  .donate-amount {
+    font-family: var(--font-display);
+    font-size: var(--text-3xl);
+    font-style: normal;
+    line-height: 1;
+  }
+
+  .donate-label {
+    font-size: var(--text-xs);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-weight: 600;
+    opacity: 0.7;
+  }
+
+  .donate-note {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    font-size: var(--text-xs);
+    color: var(--color-ink-inverse-3);
+  }
+
+  @media (max-width: 414px) {
+    .donate-section { padding: var(--space-16) var(--space-4); }
+    .donate-inner h2 { font-size: var(--text-3xl); }
+    .donate-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-3);
+    }
+    .donate-amount { font-size: var(--text-2xl); }
+  }
+</style>

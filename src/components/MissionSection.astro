@@ -1,0 +1,84 @@
+---
+interface Props {
+  t: {
+    eyebrow: string;
+    heading: string;
+    body: string;
+    linkLabel: string;
+    linkUrl: string;
+  };
+}
+const { t } = Astro.props;
+---
+
+<section class="mission" id="mission">
+  <div class="mission-inner">
+    <p class="eyebrow">{t.eyebrow}</p>
+    <h2>{t.heading}</h2>
+    <p class="mission-body">{t.body}</p>
+    <a
+      href={t.linkUrl}
+      class="mission-link"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      {t.linkLabel} →
+    </a>
+  </div>
+</section>
+
+<style>
+  .mission {
+    padding: var(--space-24) var(--space-6);
+    background: var(--color-paper);
+    border-top: var(--rule-hairline);
+  }
+
+  .mission-inner {
+    max-width: 720px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .eyebrow {
+    font-size: var(--text-xs);
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-accent);
+    margin-bottom: var(--space-5);
+  }
+
+  .mission-inner h2 {
+    font-size: var(--text-4xl);
+    color: var(--color-ink);
+    margin-bottom: var(--space-8);
+  }
+
+  .mission-body {
+    font-size: var(--text-lg);
+    color: var(--color-ink-2);
+    line-height: 1.8;
+    margin-bottom: var(--space-10);
+  }
+
+  .mission-link {
+    font-weight: 600;
+    font-size: var(--text-base);
+    color: var(--color-accent);
+    border-bottom: 1px solid var(--color-accent);
+    padding-bottom: 2px;
+    transition: color var(--dur-base) var(--ease-out),
+                border-color var(--dur-base) var(--ease-out);
+  }
+
+  .mission-link:hover {
+    color: var(--color-ink);
+    border-color: var(--color-ink);
+  }
+
+  @media (max-width: 414px) {
+    .mission { padding: var(--space-16) var(--space-4); }
+    .mission-inner h2 { font-size: var(--text-3xl); }
+  }
+</style>

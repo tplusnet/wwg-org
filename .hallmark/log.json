@@ -1,0 +1,23 @@
+[
+  {
+    "date": "2026-07-26",
+    "macrostructure": "Quote-Led",
+    "theme": "custom",
+    "theme_axes": "light / organic-serif / cool",
+    "vibe": "cool white, clear blue, organic humanist",
+    "nav": "N6-Masthead",
+    "footer": "Ft5-Statement",
+    "enrichment": "CSS book-cover art (Tier A) + YouTube embed",
+    "brief": "World with God — redesign: white/blue palette, natural fonts"
+  },
+  {
+    "date": "2026-07-26",
+    "macrostructure": "Quote-Led",
+    "theme": "Lumen",
+    "theme_axes": "light / classical-serif / warm",
+    "nav": "N6-Masthead",
+    "footer": "Ft5-Statement",
+    "enrichment": "CSS book-cover art (Tier A) + YouTube embed",
+    "brief": "World with God — book promo site, EN/KO/ES, warm-documentary"
+  }
+]

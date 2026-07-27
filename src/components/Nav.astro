@@ -1,0 +1,158 @@
+---
+import type { Lang } from '../i18n/index';
+
+interface Props {
+  t: {
+    buy: string;
+    mission: string;
+    song: string;
+    shop: string;
+    donate: string;
+  };
+  lang: Lang;
+}
+
+const { t, lang } = Astro.props;
+const base = `/${lang}`;
+---
+
+<header class="site-nav" id="top">
+  <div class="nav-masthead">
+    <a href={`${base}/`} class="nav-logo">World with God</a>
+  </div>
+  <div class="nav-bottom">
+    <nav class="nav-links" aria-label="Primary navigation">
+      <a href={`${base}/#book`}>{t.buy}</a>
+      <a href={`${base}/#mission`}>{t.mission}</a>
+      <a href={`${base}/#song`}>{t.song}</a>
+      <a href={`${base}/#swag`}>{t.shop}</a>
+    </nav>
+    <div class="nav-actions">
+      <a href={`${base}/#donate`} class="nav-donate-btn">{t.donate}</a>
+      <div class="lang-switcher" aria-label="Language">
+        <a href="/en/" class:list={['lang-link', { active: lang === 'en' }]}>EN</a>
+        <span aria-hidden="true">/</span>
+        <a href="/ko/" class:list={['lang-link', { active: lang === 'ko' }]}>한국어</a>
+        <span aria-hidden="true">/</span>
+        <a href="/es/" class:list={['lang-link', { active: lang === 'es' }]}>ES</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<style>
+  .site-nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--color-paper);
+    border-bottom: var(--rule-hairline);
+  }
+
+  .nav-masthead {
+    border-bottom: var(--rule-hairline);
+    text-align: center;
+    padding: var(--space-4) var(--space-6);
+  }
+
+  .nav-logo {
+    font-family: var(--font-display);
+    font-size: var(--text-2xl);
+    letter-spacing: -0.01em;
+    color: var(--color-ink);
+    transition: color var(--dur-base) var(--ease-out);
+  }
+
+  .nav-logo:hover {
+    color: var(--color-accent);
+  }
+
+  .nav-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--space-3) var(--space-6);
+    gap: var(--space-4);
+    flex-wrap: wrap;
+  }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: var(--space-6);
+    flex-wrap: wrap;
+  }
+
+  .nav-links a {
+    font-size: var(--text-sm);
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-ink-2);
+    transition: color var(--dur-base) var(--ease-out);
+  }
+
+  .nav-links a:hover {
+    color: var(--color-ink);
+  }
+
+  .nav-actions {
+    display: flex;
+    align-items: center;
+    gap: var(--space-6);
+  }
+
+  .nav-donate-btn {
+    font-size: var(--text-sm);
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    background: var(--color-accent);
+    color: var(--color-paper);
+    padding: var(--space-2) var(--space-5);
+    border-radius: var(--radius-full);
+    transition: background var(--dur-base) var(--ease-out),
+                transform var(--dur-fast) var(--ease-out);
+  }
+
+  .nav-donate-btn:hover {
+    background: oklch(from var(--color-accent) calc(l - 0.06) c h);
+  }
+
+  .nav-donate-btn:active {
+    transform: translateY(1px);
+  }
+
+  .lang-switcher {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: var(--text-xs);
+    color: var(--color-ink-3);
+  }
+
+  .lang-link {
+    color: var(--color-ink-3);
+    transition: color var(--dur-base) var(--ease-out);
+  }
+
+  .lang-link:hover,
+  .lang-link.active {
+    color: var(--color-ink);
+    font-weight: 600;
+  }
+
+  @media (max-width: 640px) {
+    .nav-bottom {
+      justify-content: center;
+      padding: var(--space-2) var(--space-4);
+    }
+
+    .nav-links {
+      gap: var(--space-4);
+    }
+
+    .nav-logo {
+      font-size: var(--text-xl);
+    }
+  }
+</style>

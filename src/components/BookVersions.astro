@@ -1,0 +1,148 @@
+---
+import { bookLinks } from '../config/links';
+
+interface Props {
+  t: {
+    heading: string;
+    subheading: string;
+    cta: string;
+    formats: readonly { id: string; label: string; desc: string }[];
+  };
+}
+const { t } = Astro.props;
+
+const icons: Record<string, string> = {
+  hardcover:  '📖',
+  paperback:  '📚',
+  ebook:      '📱',
+  audiobook:  '🎧',
+  largePrint: '🔎',
+};
+---
+
+<section class="book-section" id="book">
+  <div class="section-inner">
+    <div class="section-head">
+      <h2>{t.heading}</h2>
+      <p class="section-sub">{t.subheading}</p>
+    </div>
+    <ul class="format-grid" role="list">
+      {t.formats.map((fmt) => (
+        <li class="format-card">
+          <span class="format-icon" aria-hidden="true">{icons[fmt.id]}</span>
+          <h3 class="format-label">{fmt.label}</h3>
+          <p class="format-desc">{fmt.desc}</p>
+          <a
+            href={bookLinks[fmt.id] ?? '#'}
+            class="format-cta"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {t.cta}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .book-section {
+    background: var(--color-paper-warm);
+    padding: var(--space-24) var(--space-6);
+    border-top: var(--rule-hairline);
+  }
+
+  .section-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .section-head {
+    text-align: center;
+    margin-bottom: var(--space-12);
+  }
+
+  .section-head h2 {
+    font-size: var(--text-display-s);
+    color: var(--color-ink);
+    margin-bottom: var(--space-3);
+  }
+
+  .section-sub {
+    color: var(--color-ink-3);
+    font-size: var(--text-lg);
+  }
+
+  .format-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: var(--space-6);
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .format-card {
+    background: var(--color-paper);
+    border: var(--rule-hairline);
+    border-radius: var(--radius-lg);
+    padding: var(--space-8) var(--space-6);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: var(--space-3);
+    transition: transform var(--dur-base) var(--ease-out),
+                box-shadow var(--dur-base) var(--ease-out);
+  }
+
+  .format-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px oklch(0% 0 0 / 0.08);
+  }
+
+  .format-icon {
+    font-size: var(--text-4xl);
+    line-height: 1;
+  }
+
+  .format-label {
+    font-family: var(--font-display);
+    font-size: var(--text-xl);
+    color: var(--color-ink);
+    font-style: normal;
+  }
+
+  .format-desc {
+    font-size: var(--text-sm);
+    color: var(--color-ink-3);
+    flex: 1;
+  }
+
+  .format-cta {
+    display: inline-block;
+    margin-top: var(--space-2);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--color-accent);
+    border-bottom: 1px solid var(--color-accent);
+    padding-bottom: 2px;
+    transition: color var(--dur-base) var(--ease-out),
+                border-color var(--dur-base) var(--ease-out);
+  }
+
+  .format-cta:hover {
+    color: var(--color-ink);
+    border-color: var(--color-ink);
+  }
+
+  @media (max-width: 414px) {
+    .format-grid {
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-4);
+    }
+
+    .book-section { padding: var(--space-16) var(--space-4); }
+  }
+</style>

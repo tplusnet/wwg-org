@@ -1,0 +1,28 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Nav from '../../components/Nav.astro';
+import Hero from '../../components/Hero.astro';
+import BookVersions from '../../components/BookVersions.astro';
+import MissionSection from '../../components/MissionSection.astro';
+import ThemeSong from '../../components/ThemeSong.astro';
+import SwagSection from '../../components/SwagSection.astro';
+import DonateSection from '../../components/DonateSection.astro';
+import Footer from '../../components/Footer.astro';
+import { t } from '../../i18n/index';
+
+const lang = 'ko';
+const tr = t(lang);
+---
+
+<BaseLayout title={tr.meta.title} description={tr.meta.description} lang={lang}>
+  <Nav t={tr.nav} lang={lang} />
+  <main>
+    <Hero t={tr.hero} lang={lang} />
+    <BookVersions t={tr.book} />
+    <MissionSection t={tr.mission} />
+    <ThemeSong t={tr.song} />
+    <SwagSection t={tr.swag} />
+    <DonateSection t={tr.donate} />
+  </main>
+  <Footer t={tr.footer} lang={lang} />
+</BaseLayout>
